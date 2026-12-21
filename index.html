@@ -1,57 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111b35">
-<title>Parallel Hearts — Chapter 1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Hearts: A Choice Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="app">
-  <section id="titleScreen" class="screen title-screen">
-    <div class="title-art">
-      <div class="sun"></div><div class="campus-building"></div>
-      <div class="tree tree-a"></div><div class="tree tree-b"></div>
-      <div class="path"></div>
-      <div class="title-copy">
-        <p class="eyebrow">A STORY-DRIVEN 2D ADVENTURE</p>
-        <h1>PARALLEL<br><em>HEARTS</em></h1>
-        <p class="tagline">Some stories begin with a single glance.</p>
-        <button id="startBtn" class="primary">Begin Chapter 1 <span>→</span></button>
-        <p class="small-note">A playable story • Made for mobile and desktop</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="gameScreen" class="screen game-screen hidden">
-    <header class="hud">
-      <div><div class="chapter-label">CHAPTER 01</div><strong>The First Glance</strong></div>
-      <div class="hud-right"><span id="objective">Explore the college</span><button id="menuBtn" class="icon-btn" aria-label="Menu">Ⅱ</button></div>
-    </header>
-    <div id="gameWrap">
-      <canvas id="game" width="960" height="600" aria-label="College campus game area"></canvas>
-      <div class="location-tag" id="locationTag">KIIT • CAMPUS WALKWAY</div>
-      <div id="prompt" class="prompt hidden">Tap INTERACT to talk</div>
-      <div id="dialogue" class="dialogue hidden">
-        <div class="speaker-row"><span id="speaker">Ayushman</span><span id="sceneCount">01 / 04</span></div>
-        <p id="dialogueText"></p>
-        <div id="choices" class="choices"></div>
-        <button id="nextBtn" class="next-btn">Continue <span>›</span></button>
-      </div>
-      <div id="pausePanel" class="pause-panel hidden">
-        <h2>Paused</h2><p>Your story is saved on this device.</p>
-        <button id="resumeBtn" class="primary">Resume</button>
-        <button id="restartBtn" class="secondary">Restart chapter</button>
-      </div>
-      <div class="mobile-controls">
-        <div class="stick-area"><div id="stick" class="stick"><div class="stick-knob"></div></div></div>
-        <button id="interactBtn" class="action-btn">INTERACT</button>
-      </div>
-    </div>
-    <footer class="game-footer"><span>MOVE: WASD / ARROWS</span><span>INTERACT: E / SPACE</span><span id="progress">Story 0%</span></footer>
-  </section>
+<div id="petals" aria-hidden="true"></div>
+<section id="title">
+  <img src="images/cover.jpg" alt="Parallel Hearts cover by 2428">
+  <div><button id="start">Start story</button><button id="resume" hidden>Continue</button></div>
+</section>
+<main id="game" hidden>
+  <header><span id="chapter"></span><span id="hearts"></span><button id="home">Menu</button></header>
+  <div id="stage"><div id="blur"></div><img id="art" alt="Comic panel"></div>
+  <div id="box" aria-live="polite"><b id="who"></b><p id="text"></p></div>
+  <div id="choices"></div>
 </main>
-<script src="game.js"></script>
+<script src="story.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

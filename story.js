@@ -1,0 +1,30 @@
+// Each scene: img, chapter, who, text, then choices [label, next scene, hearts].
+// Add fx:"shake" for impact, or end:"Name" for an ending.
+const S = {
+class:{img:"class",c:"The first glance",t:"BCA 3rd sem. You're Ayushman, arguing about a game update with your friends. Then the door creaks open.",o:[["Look up","door",1],["Keep arguing","door",0]]},
+door:{img:"door",w:"Ayushman",t:"…She's cute. Nah. A girl like her wouldn't even notice a guy like me.",o:[["Go to the washroom after class","jealous",0]]},
+jealous:{img:"jealous",w:"Ayushman",t:"You come back to find Sanchita laughing with your friends. Lucky idiots… I wanna talk to her too.",o:[["Sit down and join them","teacher",1],["Pretend you don't care","teacher",0]]},
+teacher:{img:"teacher",w:"Ma'am",t:"Ayushman, solve this question. …Good. Now answer the next one.",o:[["Solve it","bye",1],["“Ma'am… again?”","bye",0]]},
+bye:{img:"bye",w:"Ayushman",t:"“Bye, Bishi!” They talk so comfortably… Don't tell me they're dating.",o:[["Go home","night",0]]},
+night:{img:"night",c:"Days pass",w:"Ayushman",t:"Why am I thinking about her this much?",o:[["Dream about her a little","friend",1],["Focus on studies","friend",0]]},
+friend:{img:"friend",w:"Friend",t:"Oi Ayushman… that girl still bothering you?",o:[["“Don't talk about her like that.”","help",1],["Stay quiet","help",0]]},
+help:{img:"help",c:"Walking home",w:"Sanchita",t:"Some boys keep waiting near the road to my house. I don't feel comfortable going alone.",o:[["“We'll walk with you. Don't worry.”","walk",1]]},
+walk:{img:"walk",t:"That evening felt strangely peaceful. The next day, she asked if you could walk with her again.",o:[["“Y-yeah, sure.”","secret",1]]},
+secret:{img:"secret",w:"Ayushman",t:"I like her… but she trusts me to keep her safe.",o:[["Keep it to yourself for now","tease",1]]},
+tease:{img:"tease",w:"Friends",t:"Important work? Evening duty, right?",o:[["“Shut up! It's not like that!”","bikers",0],["Blush and walk away","bikers",1]]},
+bikers:{img:"bikers",c:"That evening",fx:"shake",t:"VROOOOM! A bike full of boys swerves at you both. You pull Sanchita out of the way.",o:[["Send her home safe and get help","stay",1],["Stay and fight them alone","rewind",-1]]},
+rewind:{img:"bikers",fx:"shake",c:"What if…",t:"Four against one. Sanchita would never forgive herself if you got hurt. That isn't how this story goes.",o:[["Rewind","bikers",0]]},
+stay:{img:"stay",w:"Ayushman",t:"Don't worry, I'm here. Go home. Please.",o:[["Run to the nearest store","store",0]]},
+store:{img:"store",t:"Luckily, your friends are there.",o:[["Later that night…","text",0]]},
+text:{img:"text",c:"That night",w:"Your message",t:"When I ask you to go, just go. They could do anything to you!",o:[["Next evening, come prepared","guard",1]]},
+guard:{img:"guard",t:"Your uncle and your brother keep watch from the shops. This time, you aren't alone.",o:[["Walk her home","crush",1]]},
+crush:{img:"crush",c:"The confession",w:"Friend",t:"Someone has a crush on you. Her name starts with S.",o:[["“…Sanchita?”","reply",1]]},
+reply:{img:"reply",w:"Sanchita",t:"It's your decision. Take whatever time you need. We can manage every problem together.",o:[["Say yes","choco",2],["“Let's just focus on our careers.”","apart",-2]]},
+apart:{img:"night",c:"What if…",end:"Parallel lines",t:"You both study hard and stay polite, side by side but never meeting. Some nights you still wonder.",o:[["Go back to her message","reply",0]]},
+choco:{img:"choco",c:"Together",w:"Sanchita",t:"You too?! You both brought each other chocolate.",o:[["Spend the holiday at the park","park",1]]},
+park:{img:"park",t:"Ice cream, swings, and stories about your families. Our story is just getting started.",o:[["Hold her hands","promise",1]]},
+promise:{img:"promise",w:"Ayushman",t:"I promise I will always take care of you, no matter what.",o:[["Close your eyes","wake",1]]},
+wake:{img:"wake",c:"Is she for real?",fx:"shake",w:"Ayushman",t:"Was it all a dream? Where's my phone? Where am I?",o:[["Step into the other room","tears",0]]},
+tears:{img:"tears",w:"Ayushman",t:"A little girl, your phone, breakfast on the stove… Yes. She's for real.",o:[["Hug them both","family",1]]},
+family:{img:"family",c:"They become life",end:"She's for real",t:"After dropping Aasya to school, you both went to the office. Thanks to Sanchita. She chose me over millions. ❤",o:[]}
+};
